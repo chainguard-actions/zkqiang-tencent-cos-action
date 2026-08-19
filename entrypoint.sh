@@ -27,17 +27,18 @@ if [ -z "$INPUT_REGION" ]; then
   exit 1
 fi
 
-coscmd config -a "$INPUT_SECRET_ID" -s "$INPUT_SECRET_KEY" -b "$INPUT_BUCKET" -r "$INPUT_REGION" -m 30
+coscmd config -a $INPUT_SECRET_ID -s $INPUT_SECRET_KEY -b $INPUT_BUCKET -r $INPUT_REGION -m 30
 
-IFS="&&" read -ra arrARGS <<< "$INPUT_ARGS"
+IFS="&&"
+arrARGS=($INPUT_ARGS)
 
-for each in "${arrARGS[@]}"
+for each in ${arrARGS[@]}
 do
-  each=$(echo "$each" | xargs)
+  unset IFS
+  each=$(echo ${each} | xargs)
   if [ -n "$each" ]; then
-    echo "Running command: coscmd ${each}"
-    IFS=" " read -ra cmd <<< "$each"
-    coscmd "${cmd[@]}"
+  echo "Running command: coscmd ${each}"
+  coscmd $each
   fi
 done
 
