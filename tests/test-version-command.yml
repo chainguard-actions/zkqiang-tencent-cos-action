@@ -1,0 +1,26 @@
+name: Test version command
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Run coscli version command
+        id: action
+        uses: .
+        with:
+          commands: '--version'
+          secret_id: 'fake-secret-id'
+          secret_key: 'fake-secret-key'
+          bucket: 'fake-bucket-ap-guangzhou'
+          region: 'ap-guangzhou'
+          coscli_version: 'v1.0.8'
+      - name: Assert action succeeded
+        run: |
+          echo "outcome: ${{ steps.action.outcome }}"
+          if [ "${{ steps.action.outcome }}" != "success" ]; then
+            echo "FAIL: expected action to succeed with --version command"
+            exit 1
+          fi
+          echo "PASS: action succeeded with --version command"
